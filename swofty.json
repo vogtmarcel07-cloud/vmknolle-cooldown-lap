@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "vmknolle.cooldown-lap",
+  "name": "Cool-down Lap",
+  "version": "0.39.6",
+  "author": "vmknolle",
+  "description": "After the chequered flag the player keeps driving a cool-down lap to parc ferme; the AI top 3 park there too, with 1/2/3 boards.",
+  "license": "Proprietary (see LICENSE)",
+  "repository": "https://github.com/vogtmarcel07-cloud/f1-25-cooldown-lap",
+  "category": "utility",
+  "kind": [
+    "native"
+  ],
+  "compat": {
+    "game": "f1_25",
+    "launcher": ">=1.10.7",
+    "platforms": [
+      "steam"
+    ]
+  },
+  "options": [
+    {
+      "id": "cooldown",
+      "type": "toggle",
+      "label": "Cool-down lap",
+      "description": "After the chequered flag you keep driving until you park in parc ferme (or the time runs out); the podium follows.",
+      "default": true,
+      "binds": "native"
+    },
+    {
+      "id": "cooldown_seconds",
+      "type": "slider",
+      "label": "Cool-down lap: at most (s)",
+      "description": "The cool-down ends on its own after this time. On long tracks the limit grows to a cool-down lap at about 100 km/h plus 90 s.",
+      "min": 30,
+      "max": 600,
+      "step": 10,
+      "default": 300,
+      "binds": "native"
+    },
+    {
+      "id": "cooldown_end",
+      "type": "choice",
+      "label": "Cool-down lap: ends when",
+      "description": "Parked in parc ferme, pit lane entry, or time only.",
+      "values": [
+        {
+          "value": "parc_ferme",
+          "label": "parked in parc ferme"
+        },
+        {
+          "value": "pit_lane",
+          "label": "pit lane entry"
+        },
+        {
+          "value": "time",
+          "label": "time only"
+        }
+      ],
+      "default": "parc_ferme",
+      "binds": "native"
+    },
+    {
+      "id": "park_top3",
+      "type": "toggle",
+      "label": "Cool-down lap: AI top 3 park in parc ferme",
+      "description": "The first three AI cars park in front of the podium too.",
+      "default": true,
+      "binds": "native"
+    },
+    {
+      "id": "pf_marking",
+      "type": "toggle",
+      "label": "Parc ferme marking in the cool-down (prototype)",
+      "description": "Puts the podium's parc ferme floor with the P1/P2/P3 boxes at the track's parc ferme as soon as the cool-down starts, when the game has it loaded. Every try is written to loader.log.",
+      "default": true,
+      "binds": "native"
+    },
+    {
+      "id": "cd_escort",
+      "type": "toggle",
+      "label": "Cool-down lap: AI stays behind the winner / KI bleibt hinter dem Sieger",
+      "description": "Finished AI cars that come up behind or alongside the winner on the cool-down lap slow to his speed instead of passing at full speed (the game's own hold, in short pulses). DE: Fertige KI-Autos ueberholen den Sieger nicht mit Vollgas.",
+      "default": false,
+      "binds": "native"
+    },
+    {
+      "id": "cd_escort_seconds",
+      "type": "slider",
+      "label": "Cool-down lap: AI behind the winner for (s) / KI hinter dem Sieger (s)",
+      "description": "How long after the chequered flag the AI stays behind the winner. DE: Wie lange nach der Zielflagge.",
+      "min": 10,
+      "max": 300,
+      "step": 10,
+      "default": 60,
+      "binds": "native"
+    },
+    {
+      "id": "pf_top3_always",
+      "type": "toggle",
+      "label": "Cool-down lap: top 3 always to parc ferme / Top 3 immer in den Parc ferme",
+      "description": "The AI top 3 park in parc ferme also when the cool-down ends at the pit entry or on time; when it ends, a top-3 car still in the pit lane stops there instead of driving into its garage. DE: Top 3 parken immer im Parc ferme, nicht in der Garage.",
+      "default": false,
+      "binds": "native"
+    },
+    {
+      "id": "verbose",
+      "type": "toggle",
+      "label": "Log details",
+      "description": "Pit states, controller handovers and phase changes in the loader log.",
+      "default": true,
+      "binds": "native"
+    }
+  ],
+  "operations": {
+    "native": [
+      {
+        "dll": "native/cooldown_lap.dll"
+      }
+    ]
+  },
+  "experimental_features": [
+    "overlay"
+  ],
+  "conflicts": []
+}
